@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package flag;
+
+service FlagService {
+  rpc ListFlags(ListFlagsRequest) returns (ListFlagsResponse);
+  rpc GetFlag(GetFlagRequest) returns (GetFlagResponse);
+}
+
+message ListFlagsRequest {}
+
+message ListFlagsResponse {
+  repeated Flag flags = 1;
+}
+
+message GetFlagRequest {
+  string name = 1;
+}
+
+message GetFlagResponse {
+  Flag flag = 1;
+}
+
+message Flag {
+  string name = 1;
+  string description = 2;
+  string value = 3;
+}
